@@ -84,6 +84,10 @@ struct Args {
   #[arg(long)]
   dtrace: bool,
 
+  /// Verifier timeout in seconds for the translation workflow.
+  #[arg(long)]
+  timeout: Option<u64>,
+
   /// How many iterations to use when running simulated annealing.
   #[arg(long, default_value_t=3000)]
   sa_max_iterations: usize,
@@ -186,13 +190,13 @@ fn add_verification(workflow: &mut Workflow<KestrelContext>, output_mode: Output
   };
 }
 
-fn add_translation_verification(workflow: &mut Workflow<KestrelContext>, output_mode: OutputMode) {
+fn add_translation_verification(workflow: &mut Workflow<KestrelContext>, output_mode: OutputMode, timeout: Option<u64>) {
   match output_mode {
     OutputMode::Daikon  => panic!("No translator verifier is setup for output mode Daikon."),
     OutputMode::Dafny   => panic!("No translator verifier is setup for output mode Dafny."),
-    OutputMode::FramaC  => workflow.add_task_unless_verifed(FramaC::new(Some(60))),
+    OutputMode::FramaC  => workflow.add_task_unless_verifed(FramaC::new(timeout.or(Some(60)))),
     OutputMode::Icra    => panic!("No translator verifier is setup for output mode Icra."),
-    OutputMode::Seahorn => workflow.add_task_unless_verifed(Seahorn::new(Some(60))),
+    OutputMode::Seahorn => workflow.add_task_unless_verifed(Seahorn::new(timeout.or(Some(60)))),
     OutputMode::SvComp  => panic!("No translator verifier is setup for output mode SvComp."),
   };
 }
@@ -375,7 +379,7 @@ fn translation_workflow(args: Args) {
         workflow.add_task(AlignCountLoops::new());
         workflow.add_task(AlignedCRel::new());
         workflow.add_task(AlignedOutput::new(args.output_mode));
-        add_translation_verification(&mut workflow, args.output_mode);
+        add_translation_verification(&mut workflow, args.output_mode, args.timeout);
       }
       let mut align_sa_task = AlignSa::new(args.sa_start_random, args.sa_max_iterations);
       if args.af_fusion  { align_sa_task.ablate_fusion() }
@@ -386,7 +390,7 @@ fn translation_workflow(args: Args) {
   workflow.add_task_unless_verifed(AlignedCRel::new());
   workflow.add_task(AlignedOutput::new(args.output_mode));
   workflow.add_task(WriteProduct::new(args.output_mode, out_dir.join("aligned_product.c")));
-  add_translation_verification(&mut workflow, args.output_mode);
+  add_translation_verification(&mut workflow, args.output_mode, args.timeout);
   match args.output {
     Some(path) => workflow.add_task(WriteProduct::new(args.output_mode, std::path::PathBuf::from(path))),
     None => workflow.add_task(PrintInfo::with_header("Aligned Product Program",

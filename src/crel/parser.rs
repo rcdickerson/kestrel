@@ -480,6 +480,11 @@ fn trans_call_expression(expr: &Node<c::CallExpression>) -> ExprWithInvars {
         Box::new(trans_bexp(&expr.node.arguments[0]))
       ))), invars)
     },
+    Expression::Identifier{name} if name.contains("4core9panicking") => {
+      (Expression::Statement(Box::new(Statement::Assert(
+        Box::new(Expression::ConstBool(false))
+      ))), invars)
+    },
     _ => {
       let args = expr.node.arguments.iter()
         .map(|arg| trans_expression(arg).0)

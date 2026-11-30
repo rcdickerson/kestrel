@@ -320,6 +320,7 @@ fn translation_workflow(args: Args) {
     kestrel::crel::parser::parse_c_file(right)
   };
   let mut raw_crel = kestrel::crel::ast::CRel::Seq(vec![left_crel, right_crel]);
+  raw_crel.remove_breaks();
 
   let spec = parse_kestrel_spec(spec_path).unwrap();
 

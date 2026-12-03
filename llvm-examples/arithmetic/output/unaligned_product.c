@@ -22,9 +22,7 @@ void main(int l_a, int l_b, int l_c, int r_a, int r_b, int r_c) {
     (*((unsigned int*)(&r_prod))) = r_call7.field0;
   }
   if ((!r_call5.field1) && r_call7.field1) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_mul_overflow(&alloc_d514bf3b79539a2c02294e96e23f2c88);
   }
   if (r_call5.field1) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_ddd654ef6743487b57c8fe6f246f34b4);
   }
 }

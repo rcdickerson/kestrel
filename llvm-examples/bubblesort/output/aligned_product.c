@@ -1,5 +1,11 @@
-#include "seahorn/seahorn.h"
-extern int arb_int();
+/*@ assigns \nothing; */
+int arb_int();
+/*@ assigns \nothing;
+    ensures cond != 0; */
+void assume(int cond);
+/*@ requires cond != 0;
+    assigns \nothing; */
+void sassert(int cond);
 const float epsilon = 0.01;
 void right(void* a);
 void _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(void* arg0);
@@ -28,18 +34,6 @@ void main() {
     _i = (_i + 1);
   }
   int l_i = 0;
-  while (l_i < 10) {
-    int l_j = (10 - 1);
-    while (l_j > l_i) {
-      if (l_a[l_j - 1] > l_a[l_j]) {
-        float l_temp = l_a[l_j];
-        l_a[l_j] = l_a[l_j - 1];
-        l_a[l_j - 1] = l_temp;
-      }
-      l_j = (l_j - 1);
-    }
-    l_i = (l_i + 1);
-  }
   char r_temp[4];
   char r_n[8];
   char r_a_var2[8];
@@ -58,85 +52,853 @@ void main() {
   long r_val15;
   long r_val16;
   long r_val17;
+  long r_phi18;
+  long r_phi19;
+  long r_phi20;
+  long r_phi21;
+  long r_phi22;
+  long r_phi23;
+  char r_phi24;
+  char r_phi25;
+  char r_phi26;
+  char r_phi27;
+  char r_phi28;
+  char r_phi29;
+  char r_phi30;
+  char r_phi31;
+  char r_phi32;
+  char r_phi33;
+  char r_phi34;
+  char r_phi35;
+  char r_phi36;
+  char r_phi37;
+  char r_phi38;
+  char r_phi39;
+  char r_phi40;
+  char r_phi41;
+  char r_phi42;
+  char r_phi43;
+  char r_phi44;
+  char r_phi45;
+  long r_phi46;
+  long r_phi47;
+  long r_phi48;
+  long r_phi49;
+  long r_phi50;
+  long r_phi51;
+  char r_phi52;
   (*((void**)(&r_a_var2))) = r_a;
   (*((unsigned long*)(&r_n))) = 10;
   (*((unsigned long*)(&r_i))) = 0;
-  if ((*((unsigned long*)(&r_i))) >= 10) {
-  } else {
-    (*((unsigned long*)(&r_j))) = 9;
+  int r_break_flag0 = 0;
+  while ((l_i < 10) && (1 && (!r_break_flag0))) {
+    int l_j = (10 - 1);
+    while (l_j > l_i) {
+      if (l_a[l_j - 1] > l_a[l_j]) {
+        float l_temp = l_a[l_j];
+        l_a[l_j] = l_a[l_j - 1];
+        l_a[l_j - 1] = l_temp;
+      }
+      l_j = (l_j - 1);
+    }
+    l_i = (l_i + 1);
+    r_phi34 = 0;
+    r_phi33 = 0;
+    r_phi32 = 0;
+    r_phi31 = 0;
+    r_phi30 = 0;
+    r_phi29 = 0;
+    r_phi28 = 0;
+    r_phi27 = 0;
+    r_phi26 = 0;
+    r_phi25 = 0;
+    r_phi24 = 1;
+    r_phi23 = 0;
+    r_phi22 = 0;
+    r_phi21 = 0;
+    r_phi20 = 0;
+    r_phi19 = 0;
+    r_phi18 = 0;
+    if ((*((unsigned long*)(&r_i))) >= 10) {
+      r_break_flag0 = 1;
+    } else {
+      (*((unsigned long*)(&r_j))) = 9;
+      int r_break_flag1 = 0;
+      while (1 && (!r_break_flag1)) {
+        r_phi52 = 1;
+        r_phi51 = 0;
+        r_phi50 = 0;
+        r_phi49 = 0;
+        r_phi48 = 0;
+        r_phi47 = 0;
+        r_phi46 = 0;
+        r_phi45 = 0;
+        r_phi44 = 0;
+        r_phi43 = 0;
+        r_phi42 = 0;
+        r_phi41 = 0;
+        r_phi40 = 0;
+        r_phi39 = 0;
+        r_phi38 = 0;
+        r_phi37 = 0;
+        r_phi36 = 0;
+        r_phi35 = 0;
+        if ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) {
+          r_break_flag1 = 1;
+        } else {
+          r_val7 = (*((unsigned long*)(&r_j)));
+          r_val8 = (r_val7 - 1);
+          r_phi52 = 0;
+          r_phi51 = 0;
+          r_phi50 = 0;
+          r_phi49 = 0;
+          r_phi48 = 0;
+          r_phi47 = 0;
+          r_phi46 = r_val8;
+          r_phi45 = 0;
+          r_phi44 = 0;
+          r_phi43 = 1;
+          r_phi42 = 0;
+          r_phi41 = 0;
+          r_phi40 = 0;
+          r_phi39 = 0;
+          r_phi38 = 0;
+          r_phi37 = 0;
+          r_phi36 = 0;
+          r_phi35 = 0;
+        }
+        if (!r_break_flag1) {
+          if (((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 < 1)) {
+            r_break_flag1 = 1;
+          }
+          if (!r_break_flag1) {
+            if (((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) {
+              r_phi52 = 0;
+              r_phi51 = 0;
+              r_phi50 = 0;
+              r_phi49 = 0;
+              r_phi48 = 0;
+              r_phi47 = 0;
+              r_phi46 = r_val8;
+              r_phi45 = 0;
+              r_phi44 = 0;
+              r_phi43 = 0;
+              r_phi42 = 1;
+              r_phi41 = 0;
+              r_phi40 = 0;
+              r_phi39 = 0;
+              r_phi38 = 0;
+              r_phi37 = 0;
+              r_phi36 = 0;
+              r_phi35 = 0;
+            }
+            if ((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 >= 10)) {
+              r_break_flag1 = 1;
+            }
+            if (!r_break_flag1) {
+              if ((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) {
+                r_val9 = (*((unsigned long*)(&r_j)));
+                r_phi52 = 0;
+                r_phi51 = 0;
+                r_phi50 = 0;
+                r_phi49 = 0;
+                r_phi48 = 0;
+                r_phi47 = r_val9;
+                r_phi46 = r_val8;
+                r_phi45 = 0;
+                r_phi44 = 0;
+                r_phi43 = 0;
+                r_phi42 = 0;
+                r_phi41 = 1;
+                r_phi40 = 0;
+                r_phi39 = 0;
+                r_phi38 = 0;
+                r_phi37 = 0;
+                r_phi36 = 0;
+                r_phi35 = 0;
+              }
+              if (((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val9 >= 10)) && (r_val7 >= 1)) && (r_val8 < 10)) {
+                r_break_flag1 = 1;
+              }
+              if (!r_break_flag1) {
+                if ((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                  r_val11 = (*((unsigned long*)(&r_j)));
+                  r_phi52 = 0;
+                  r_phi51 = 0;
+                  r_phi50 = 0;
+                  r_phi49 = 0;
+                  r_phi48 = r_val11;
+                  r_phi47 = r_val9;
+                  r_phi46 = r_val8;
+                  r_phi45 = 0;
+                  r_phi44 = 0;
+                  r_phi43 = 0;
+                  r_phi42 = 0;
+                  r_phi41 = 0;
+                  r_phi40 = 1;
+                  r_phi39 = 0;
+                  r_phi38 = 0;
+                  r_phi37 = 0;
+                  r_phi36 = 0;
+                  r_phi35 = 0;
+                }
+                if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val11 >= 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                  r_break_flag1 = 1;
+                }
+                if (!r_break_flag1) {
+                  if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                    r_val12 = ((float*)r_a)[r_val11];
+                    (*((float*)(&r_temp))) = r_val12;
+                    r_val13 = (*((unsigned long*)(&r_j)));
+                    r_val14 = (r_val13 - 1);
+                    r_phi52 = 0;
+                    r_phi51 = 0;
+                    r_phi50 = 0;
+                    r_phi49 = r_val14;
+                    r_phi48 = r_val11;
+                    r_phi47 = r_val9;
+                    r_phi46 = r_val8;
+                    r_phi45 = 0;
+                    r_phi44 = 0;
+                    r_phi43 = 0;
+                    r_phi42 = 0;
+                    r_phi41 = 0;
+                    r_phi40 = 0;
+                    r_phi39 = 1;
+                    r_phi38 = 0;
+                    r_phi37 = 0;
+                    r_phi36 = 0;
+                    r_phi35 = 0;
+                  }
+                  if ((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val13 < 1)) && (r_val9 < 10)) {
+                    r_break_flag1 = 1;
+                  }
+                  if (!r_break_flag1) {
+                    if ((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                      r_phi52 = 0;
+                      r_phi51 = 0;
+                      r_phi50 = 0;
+                      r_phi49 = r_val14;
+                      r_phi48 = r_val11;
+                      r_phi47 = r_val9;
+                      r_phi46 = r_val8;
+                      r_phi45 = 0;
+                      r_phi44 = 0;
+                      r_phi43 = 0;
+                      r_phi42 = 0;
+                      r_phi41 = 0;
+                      r_phi40 = 0;
+                      r_phi39 = 0;
+                      r_phi38 = 1;
+                      r_phi37 = 0;
+                      r_phi36 = 0;
+                      r_phi35 = 0;
+                    }
+                    if (((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val14 >= 10)) {
+                      r_break_flag1 = 1;
+                    }
+                    if (!r_break_flag1) {
+                      if (((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                        r_val15 = (*((unsigned long*)(&r_j)));
+                        r_phi52 = 0;
+                        r_phi51 = 0;
+                        r_phi50 = r_val15;
+                        r_phi49 = r_val14;
+                        r_phi48 = r_val11;
+                        r_phi47 = r_val9;
+                        r_phi46 = r_val8;
+                        r_phi45 = 0;
+                        r_phi44 = 0;
+                        r_phi43 = 0;
+                        r_phi42 = 0;
+                        r_phi41 = 0;
+                        r_phi40 = 0;
+                        r_phi39 = 0;
+                        r_phi38 = 0;
+                        r_phi37 = 1;
+                        r_phi36 = 0;
+                        r_phi35 = 0;
+                      }
+                      if ((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val15 >= 10)) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                        r_break_flag1 = 1;
+                      }
+                      if (!r_break_flag1) {
+                        if ((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                          ((float*)r_a)[r_val15] = ((float*)r_a)[r_val14];
+                          r_val16 = (*((unsigned long*)(&r_j)));
+                          r_val17 = (r_val16 - 1);
+                          r_phi52 = 0;
+                          r_phi51 = r_val17;
+                          r_phi50 = r_val15;
+                          r_phi49 = r_val14;
+                          r_phi48 = r_val11;
+                          r_phi47 = r_val9;
+                          r_phi46 = r_val8;
+                          r_phi45 = 0;
+                          r_phi44 = 0;
+                          r_phi43 = 0;
+                          r_phi42 = 0;
+                          r_phi41 = 0;
+                          r_phi40 = 0;
+                          r_phi39 = 0;
+                          r_phi38 = 0;
+                          r_phi37 = 0;
+                          r_phi36 = 1;
+                          r_phi35 = 0;
+                        }
+                        if (((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val16 < 1)) {
+                          r_break_flag1 = 1;
+                        }
+                        if (!r_break_flag1) {
+                          if (((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                            r_phi52 = 0;
+                            r_phi51 = r_val17;
+                            r_phi50 = r_val15;
+                            r_phi49 = r_val14;
+                            r_phi48 = r_val11;
+                            r_phi47 = r_val9;
+                            r_phi46 = r_val8;
+                            r_phi45 = 0;
+                            r_phi44 = 0;
+                            r_phi43 = 0;
+                            r_phi42 = 0;
+                            r_phi41 = 0;
+                            r_phi40 = 0;
+                            r_phi39 = 0;
+                            r_phi38 = 0;
+                            r_phi37 = 0;
+                            r_phi36 = 0;
+                            r_phi35 = 1;
+                          }
+                          if ((((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val17 >= 10)) {
+                            r_break_flag1 = 1;
+                          }
+                          if (!r_break_flag1) {
+                            if ((((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val17 < 10)) {
+                              ((float*)r_a)[r_val17] = r_val12;
+                            }
+                            if ((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val9 < 10)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                              r_val10 = (*((unsigned long*)(&r_j)));
+                              r_phi52 = 0;
+                              r_phi51 = 0;
+                              r_phi50 = 0;
+                              r_phi49 = 0;
+                              r_phi48 = 0;
+                              r_phi47 = r_val9;
+                              r_phi46 = r_val8;
+                              r_phi45 = 0;
+                              r_phi44 = 0;
+                              r_phi43 = 0;
+                              r_phi42 = 0;
+                              r_phi41 = 0;
+                              r_phi40 = 0;
+                              r_phi39 = 0;
+                              r_phi38 = 0;
+                              r_phi37 = 0;
+                              r_phi36 = 0;
+                              r_phi35 = 0;
+                            }
+                            if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val10 < 1)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                              r_break_flag1 = 1;
+                            }
+                            if (!r_break_flag1) {
+                              if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val10 >= 1)) && (r_val9 < 10)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                                (*((unsigned long*)(&r_j))) = (r_val10 - 1);
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    if (!r_break_flag0) {
+      if (((*((unsigned long*)(&r_i))) < 10) && ((((((((((((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((r_val7 >= 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+        r_phi34 = r_phi35;
+        r_phi33 = r_phi36;
+        r_phi32 = r_phi37;
+        r_phi31 = r_phi38;
+        r_phi30 = r_phi39;
+        r_phi29 = r_phi40;
+        r_phi28 = r_phi41;
+        r_phi27 = r_phi42;
+        r_phi26 = r_phi43;
+        r_phi25 = r_phi44;
+        r_phi24 = r_phi45;
+        r_phi23 = r_phi46;
+        r_phi22 = r_phi47;
+        r_phi21 = r_phi48;
+        r_phi20 = r_phi49;
+        r_phi19 = r_phi50;
+        r_phi18 = r_phi51;
+      }
+      if ((((*((unsigned long*)(&r_i))) < 10) && (!r_phi52)) && ((((((((((((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((r_val7 >= 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+        r_break_flag0 = 1;
+      }
+      if (!r_break_flag0) {
+        if ((((*((unsigned long*)(&r_i))) < 10) && r_phi52) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+          r_val5 = (*((unsigned long*)(&r_i)));
+          r_val6 = (r_val5 + 1);
+          r_phi34 = 0;
+          r_phi33 = 0;
+          r_phi32 = 0;
+          r_phi31 = 0;
+          r_phi30 = 0;
+          r_phi29 = 0;
+          r_phi28 = 0;
+          r_phi27 = 0;
+          r_phi26 = 0;
+          r_phi25 = 1;
+          r_phi24 = 0;
+          r_phi23 = 0;
+          r_phi22 = 0;
+          r_phi21 = 0;
+          r_phi20 = 0;
+          r_phi19 = 0;
+          r_phi18 = 0;
+        }
+        if (((((*((unsigned long*)(&r_i))) < 10) && r_phi52) && (r_val6 < r_val5)) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+          r_break_flag0 = 1;
+        }
+        if (!r_break_flag0) {
+          if (((((*((unsigned long*)(&r_i))) < 10) && (r_val6 >= r_val5)) && r_phi52) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]))))) {
+            (*((unsigned long*)(&r_i))) = r_val6;
+          }
+        }
+      }
+    }
   }
-  if (((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) {
-    r_val5 = (*((unsigned long*)(&r_i)));
-    r_val6 = (r_val5 + 1);
+  if (l_i < 10) {
+    while (l_i < 10) {
+      assume(!(1 && (!r_break_flag0)));
+      int l_j = (10 - 1);
+      while (l_j > l_i) {
+        if (l_a[l_j - 1] > l_a[l_j]) {
+          float l_temp = l_a[l_j];
+          l_a[l_j] = l_a[l_j - 1];
+          l_a[l_j - 1] = l_temp;
+        }
+        l_j = (l_j - 1);
+      }
+      l_i = (l_i + 1);
+    }
   }
-  if ((((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) && (r_val6 >= r_val5)) {
-    (*((unsigned long*)(&r_i))) = r_val6;
+  if (1 && (!r_break_flag0)) {
+    while (1 && (!r_break_flag0)) {
+      assume(!(l_i < 10));
+      r_phi34 = 0;
+      r_phi33 = 0;
+      r_phi32 = 0;
+      r_phi31 = 0;
+      r_phi30 = 0;
+      r_phi29 = 0;
+      r_phi28 = 0;
+      r_phi27 = 0;
+      r_phi26 = 0;
+      r_phi25 = 0;
+      r_phi24 = 1;
+      r_phi23 = 0;
+      r_phi22 = 0;
+      r_phi21 = 0;
+      r_phi20 = 0;
+      r_phi19 = 0;
+      r_phi18 = 0;
+      if ((*((unsigned long*)(&r_i))) >= 10) {
+        r_break_flag0 = 1;
+      } else {
+        (*((unsigned long*)(&r_j))) = 9;
+        int r_break_flag1 = 0;
+        while (1 && (!r_break_flag1)) {
+          r_phi52 = 1;
+          r_phi51 = 0;
+          r_phi50 = 0;
+          r_phi49 = 0;
+          r_phi48 = 0;
+          r_phi47 = 0;
+          r_phi46 = 0;
+          r_phi45 = 0;
+          r_phi44 = 0;
+          r_phi43 = 0;
+          r_phi42 = 0;
+          r_phi41 = 0;
+          r_phi40 = 0;
+          r_phi39 = 0;
+          r_phi38 = 0;
+          r_phi37 = 0;
+          r_phi36 = 0;
+          r_phi35 = 0;
+          if ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) {
+            r_break_flag1 = 1;
+          } else {
+            r_val7 = (*((unsigned long*)(&r_j)));
+            r_val8 = (r_val7 - 1);
+            r_phi52 = 0;
+            r_phi51 = 0;
+            r_phi50 = 0;
+            r_phi49 = 0;
+            r_phi48 = 0;
+            r_phi47 = 0;
+            r_phi46 = r_val8;
+            r_phi45 = 0;
+            r_phi44 = 0;
+            r_phi43 = 1;
+            r_phi42 = 0;
+            r_phi41 = 0;
+            r_phi40 = 0;
+            r_phi39 = 0;
+            r_phi38 = 0;
+            r_phi37 = 0;
+            r_phi36 = 0;
+            r_phi35 = 0;
+          }
+          if (!r_break_flag1) {
+            if (((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 < 1)) {
+              r_break_flag1 = 1;
+            }
+            if (!r_break_flag1) {
+              if (((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) {
+                r_phi52 = 0;
+                r_phi51 = 0;
+                r_phi50 = 0;
+                r_phi49 = 0;
+                r_phi48 = 0;
+                r_phi47 = 0;
+                r_phi46 = r_val8;
+                r_phi45 = 0;
+                r_phi44 = 0;
+                r_phi43 = 0;
+                r_phi42 = 1;
+                r_phi41 = 0;
+                r_phi40 = 0;
+                r_phi39 = 0;
+                r_phi38 = 0;
+                r_phi37 = 0;
+                r_phi36 = 0;
+                r_phi35 = 0;
+              }
+              if ((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 >= 10)) {
+                r_break_flag1 = 1;
+              }
+              if (!r_break_flag1) {
+                if ((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) {
+                  r_val9 = (*((unsigned long*)(&r_j)));
+                  r_phi52 = 0;
+                  r_phi51 = 0;
+                  r_phi50 = 0;
+                  r_phi49 = 0;
+                  r_phi48 = 0;
+                  r_phi47 = r_val9;
+                  r_phi46 = r_val8;
+                  r_phi45 = 0;
+                  r_phi44 = 0;
+                  r_phi43 = 0;
+                  r_phi42 = 0;
+                  r_phi41 = 1;
+                  r_phi40 = 0;
+                  r_phi39 = 0;
+                  r_phi38 = 0;
+                  r_phi37 = 0;
+                  r_phi36 = 0;
+                  r_phi35 = 0;
+                }
+                if (((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val9 >= 10)) && (r_val7 >= 1)) && (r_val8 < 10)) {
+                  r_break_flag1 = 1;
+                }
+                if (!r_break_flag1) {
+                  if ((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                    r_val11 = (*((unsigned long*)(&r_j)));
+                    r_phi52 = 0;
+                    r_phi51 = 0;
+                    r_phi50 = 0;
+                    r_phi49 = 0;
+                    r_phi48 = r_val11;
+                    r_phi47 = r_val9;
+                    r_phi46 = r_val8;
+                    r_phi45 = 0;
+                    r_phi44 = 0;
+                    r_phi43 = 0;
+                    r_phi42 = 0;
+                    r_phi41 = 0;
+                    r_phi40 = 1;
+                    r_phi39 = 0;
+                    r_phi38 = 0;
+                    r_phi37 = 0;
+                    r_phi36 = 0;
+                    r_phi35 = 0;
+                  }
+                  if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val11 >= 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                    r_break_flag1 = 1;
+                  }
+                  if (!r_break_flag1) {
+                    if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                      r_val12 = ((float*)r_a)[r_val11];
+                      (*((float*)(&r_temp))) = r_val12;
+                      r_val13 = (*((unsigned long*)(&r_j)));
+                      r_val14 = (r_val13 - 1);
+                      r_phi52 = 0;
+                      r_phi51 = 0;
+                      r_phi50 = 0;
+                      r_phi49 = r_val14;
+                      r_phi48 = r_val11;
+                      r_phi47 = r_val9;
+                      r_phi46 = r_val8;
+                      r_phi45 = 0;
+                      r_phi44 = 0;
+                      r_phi43 = 0;
+                      r_phi42 = 0;
+                      r_phi41 = 0;
+                      r_phi40 = 0;
+                      r_phi39 = 1;
+                      r_phi38 = 0;
+                      r_phi37 = 0;
+                      r_phi36 = 0;
+                      r_phi35 = 0;
+                    }
+                    if ((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val13 < 1)) && (r_val9 < 10)) {
+                      r_break_flag1 = 1;
+                    }
+                    if (!r_break_flag1) {
+                      if ((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) {
+                        r_phi52 = 0;
+                        r_phi51 = 0;
+                        r_phi50 = 0;
+                        r_phi49 = r_val14;
+                        r_phi48 = r_val11;
+                        r_phi47 = r_val9;
+                        r_phi46 = r_val8;
+                        r_phi45 = 0;
+                        r_phi44 = 0;
+                        r_phi43 = 0;
+                        r_phi42 = 0;
+                        r_phi41 = 0;
+                        r_phi40 = 0;
+                        r_phi39 = 0;
+                        r_phi38 = 1;
+                        r_phi37 = 0;
+                        r_phi36 = 0;
+                        r_phi35 = 0;
+                      }
+                      if (((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val14 >= 10)) {
+                        r_break_flag1 = 1;
+                      }
+                      if (!r_break_flag1) {
+                        if (((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                          r_val15 = (*((unsigned long*)(&r_j)));
+                          r_phi52 = 0;
+                          r_phi51 = 0;
+                          r_phi50 = r_val15;
+                          r_phi49 = r_val14;
+                          r_phi48 = r_val11;
+                          r_phi47 = r_val9;
+                          r_phi46 = r_val8;
+                          r_phi45 = 0;
+                          r_phi44 = 0;
+                          r_phi43 = 0;
+                          r_phi42 = 0;
+                          r_phi41 = 0;
+                          r_phi40 = 0;
+                          r_phi39 = 0;
+                          r_phi38 = 0;
+                          r_phi37 = 1;
+                          r_phi36 = 0;
+                          r_phi35 = 0;
+                        }
+                        if ((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val15 >= 10)) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                          r_break_flag1 = 1;
+                        }
+                        if (!r_break_flag1) {
+                          if ((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                            ((float*)r_a)[r_val15] = ((float*)r_a)[r_val14];
+                            r_val16 = (*((unsigned long*)(&r_j)));
+                            r_val17 = (r_val16 - 1);
+                            r_phi52 = 0;
+                            r_phi51 = r_val17;
+                            r_phi50 = r_val15;
+                            r_phi49 = r_val14;
+                            r_phi48 = r_val11;
+                            r_phi47 = r_val9;
+                            r_phi46 = r_val8;
+                            r_phi45 = 0;
+                            r_phi44 = 0;
+                            r_phi43 = 0;
+                            r_phi42 = 0;
+                            r_phi41 = 0;
+                            r_phi40 = 0;
+                            r_phi39 = 0;
+                            r_phi38 = 0;
+                            r_phi37 = 0;
+                            r_phi36 = 1;
+                            r_phi35 = 0;
+                          }
+                          if (((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val16 < 1)) {
+                            r_break_flag1 = 1;
+                          }
+                          if (!r_break_flag1) {
+                            if (((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) {
+                              r_phi52 = 0;
+                              r_phi51 = r_val17;
+                              r_phi50 = r_val15;
+                              r_phi49 = r_val14;
+                              r_phi48 = r_val11;
+                              r_phi47 = r_val9;
+                              r_phi46 = r_val8;
+                              r_phi45 = 0;
+                              r_phi44 = 0;
+                              r_phi43 = 0;
+                              r_phi42 = 0;
+                              r_phi41 = 0;
+                              r_phi40 = 0;
+                              r_phi39 = 0;
+                              r_phi38 = 0;
+                              r_phi37 = 0;
+                              r_phi36 = 0;
+                              r_phi35 = 1;
+                            }
+                            if ((((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val17 >= 10)) {
+                              r_break_flag1 = 1;
+                            }
+                            if (!r_break_flag1) {
+                              if ((((((((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val11 < 10)) && (r_val7 >= 1)) && (r_val13 >= 1)) && (r_val16 >= 1)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 < 10)) && (r_val15 < 10)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val17 < 10)) {
+                                ((float*)r_a)[r_val17] = r_val12;
+                              }
+                              if ((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val9 < 10)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                                r_val10 = (*((unsigned long*)(&r_j)));
+                                r_phi52 = 0;
+                                r_phi51 = 0;
+                                r_phi50 = 0;
+                                r_phi49 = 0;
+                                r_phi48 = 0;
+                                r_phi47 = r_val9;
+                                r_phi46 = r_val8;
+                                r_phi45 = 0;
+                                r_phi44 = 0;
+                                r_phi43 = 0;
+                                r_phi42 = 0;
+                                r_phi41 = 0;
+                                r_phi40 = 0;
+                                r_phi39 = 0;
+                                r_phi38 = 0;
+                                r_phi37 = 0;
+                                r_phi36 = 0;
+                                r_phi35 = 0;
+                              }
+                              if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val9 < 10)) && (r_val10 < 1)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                                r_break_flag1 = 1;
+                              }
+                              if (!r_break_flag1) {
+                                if (((((((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i)))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val10 >= 1)) && (r_val9 < 10)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10))))) {
+                                  (*((unsigned long*)(&r_j))) = (r_val10 - 1);
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      if (!r_break_flag0) {
+        if (((*((unsigned long*)(&r_i))) < 10) && ((((((((((((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((r_val7 >= 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+          r_phi34 = r_phi35;
+          r_phi33 = r_phi36;
+          r_phi32 = r_phi37;
+          r_phi31 = r_phi38;
+          r_phi30 = r_phi39;
+          r_phi29 = r_phi40;
+          r_phi28 = r_phi41;
+          r_phi27 = r_phi42;
+          r_phi26 = r_phi43;
+          r_phi25 = r_phi44;
+          r_phi24 = r_phi45;
+          r_phi23 = r_phi46;
+          r_phi22 = r_phi47;
+          r_phi21 = r_phi48;
+          r_phi20 = r_phi49;
+          r_phi19 = r_phi50;
+          r_phi18 = r_phi51;
+        }
+        if ((((*((unsigned long*)(&r_i))) < 10) && (!r_phi52)) && ((((((((((((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((r_val7 >= 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+          r_break_flag0 = 1;
+        }
+        if (!r_break_flag0) {
+          if ((((*((unsigned long*)(&r_i))) < 10) && r_phi52) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+            r_val5 = (*((unsigned long*)(&r_i)));
+            r_val6 = (r_val5 + 1);
+            r_phi34 = 0;
+            r_phi33 = 0;
+            r_phi32 = 0;
+            r_phi31 = 0;
+            r_phi30 = 0;
+            r_phi29 = 0;
+            r_phi28 = 0;
+            r_phi27 = 0;
+            r_phi26 = 0;
+            r_phi25 = 1;
+            r_phi24 = 0;
+            r_phi23 = 0;
+            r_phi22 = 0;
+            r_phi21 = 0;
+            r_phi20 = 0;
+            r_phi19 = 0;
+            r_phi18 = 0;
+          }
+          if (((((*((unsigned long*)(&r_i))) < 10) && r_phi52) && (r_val6 < r_val5)) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))) {
+            r_break_flag0 = 1;
+          }
+          if (!r_break_flag0) {
+            if (((((*((unsigned long*)(&r_i))) < 10) && (r_val6 >= r_val5)) && r_phi52) && (((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((r_val7 < 1) || (r_val8 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]))))) {
+              (*((unsigned long*)(&r_i))) = r_val6;
+            }
+          }
+        }
+      }
+    }
   }
-  if ((((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) && (r_val6 < r_val5)) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_34f116951b3139e0475b22d64721cd95);
+  if ((((((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && (!r_phi26)) && (!r_phi27)) && (!r_phi34)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))))))) || ((*((unsigned long*)(&r_i))) >= 10)) || r_phi52))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))))))))))) && (!r_phi28)) && (!r_phi31)) && (!r_phi33)) && (!r_phi32)) && (!r_phi30)) {
+    sassert(0);
   }
-  if (((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) {
-    r_val7 = (*((unsigned long*)(&r_j)));
-    r_val8 = (r_val7 - 1);
+  if ((((((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && (!r_phi26)) && (!r_phi27)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))))))) || ((*((unsigned long*)(&r_i))) >= 10)) || r_phi52))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i)))))))))))) && (!r_phi28)) && r_phi34) && (!r_phi31)) && (!r_phi33)) && (!r_phi32)) && (!r_phi30)) {
+    sassert(0);
   }
-  if (((((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 >= 10)) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val8, 10, &alloc_d10824f57abd82b96f74d8a998900e37);
+  if (((((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && r_phi33) && (!r_phi26)) && (!r_phi27)) && (!r_phi28)) && (!r_phi31)) && (!r_phi32)) && (!r_phi30)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if (((((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) {
-    r_val9 = (*((unsigned long*)(&r_j)));
+  if ((((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && (!r_phi26)) && (!r_phi27)) && (!r_phi28)) && (!r_phi31)) && r_phi32) && (!r_phi30)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if ((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 >= 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val9, 10, &alloc_c1472aaa99a0c9e01c4370a339afe9b1);
+  if (((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && (!r_phi26)) && (!r_phi27)) && (!r_phi28)) && r_phi31) && (!r_phi30)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if (((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    r_val11 = (*((unsigned long*)(&r_j)));
+  if ((((((((!r_phi25) && (!r_phi24)) && (!r_phi29)) && (!r_phi26)) && (!r_phi27)) && (!r_phi28)) && r_phi30) && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if ((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 >= 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val11, 10, &alloc_b306f3c5835633be8c030b2750cb09fc);
+  if (((((((!r_phi25) && (!r_phi24)) && (!r_phi26)) && (!r_phi27)) && (!r_phi28)) && r_phi29) && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if ((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    r_val12 = ((float*)r_a)[r_val11];
-    (*((float*)(&r_temp))) = r_val12;
-    r_val13 = (*((unsigned long*)(&r_j)));
-    r_val14 = (r_val13 - 1);
+  if ((((((!r_phi25) && (!r_phi24)) && (!r_phi26)) && (!r_phi27)) && r_phi28) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val7 < 1) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((r_val7 < 1) || (r_val9 < 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if ((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val13 >= 1)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val14 >= 10)) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val14, 10, &alloc_a026c78e675b1169ca6570e96453f0ba);
+  if (((((!r_phi25) && (!r_phi24)) && r_phi27) && (!r_phi26)) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if ((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    r_val15 = (*((unsigned long*)(&r_j)));
+  if ((((!r_phi25) && (!r_phi24)) && r_phi26) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if (((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val15 >= 10)) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val15, 10, &alloc_991cfbf1566089e55fc7fedefbf4d17b);
+  if (((!r_phi24) && r_phi25) && ((((*((unsigned long*)(&r_i))) >= 10) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!(((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
+    sassert(0);
   }
-  if (((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val15 < 10)) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    ((float*)r_a)[r_val15] = ((float*)r_a)[r_val14];
-    r_val16 = (*((unsigned long*)(&r_j)));
-    r_val17 = (r_val16 - 1);
-  }
-  if (((((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val15 < 10)) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val16 >= 1)) && (r_val17 >= 10)) {
-    _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(r_val17, 10, &alloc_a660e85f91318953292432dd99f84179);
-  }
-  if (((((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val15 < 10)) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val16 >= 1)) && (r_val17 < 10)) {
-    ((float*)r_a)[r_val17] = r_val12;
-  }
-  if (((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val13 < 1) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val11 >= 10)) || (r_val15 >= 10)) || (r_val14 >= 10)) || (r_val17 >= 10)) || (r_val16 < 1))))) {
-    r_val10 = (*((unsigned long*)(&r_j)));
-  }
-  if ((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val10 >= 1)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val13 < 1) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val11 >= 10)) || (r_val15 >= 10)) || (r_val14 >= 10)) || (r_val17 >= 10)) || (r_val16 < 1))))) {
-    (*((unsigned long*)(&r_j))) = (r_val10 - 1);
-  }
-  if ((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val10 < 1)) && ((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val13 < 1) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val11 >= 10)) || (r_val15 >= 10)) || (r_val14 >= 10)) || (r_val17 >= 10)) || (r_val16 < 1))))) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_sub_overflow(&alloc_67f55a38de7b934450274c42c32973d8);
-  }
-  if ((((((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val15 < 10)) && (r_val13 >= 1)) && (r_val14 < 10)) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) && (r_val16 < 1)) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_sub_overflow(&alloc_fdc502087845ea559e5dc1b3482c0afa);
-  }
-  if (((((((((*((unsigned long*)(&r_i))) < 10) && (r_val9 < 10)) && (r_val13 < 1)) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 >= 1)) && (r_val8 < 10)) && (r_val11 < 10)) && (((float*)r_a)[r_val8] > ((float*)r_a)[r_val9])) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_sub_overflow(&alloc_4f931d104c31d01a560c19bd84f5d18a);
-  }
-  if ((((*((unsigned long*)(&r_i))) < 10) && ((*((unsigned long*)(&r_j))) > (*((unsigned long*)(&r_i))))) && (r_val7 < 1)) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_sub_overflow(&alloc_be3df31bfac85ed52922cd5732d661a4);
+  if (r_phi24 && ((((*((unsigned long*)(&r_i))) >= 10) || (!((((*((unsigned long*)(&r_i))) >= 10) || r_phi52) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))))))) || (!(((((*((unsigned long*)(&r_i))) >= 10) || (r_val6 >= r_val5)) || (!r_phi52)) || (!(((((((((((r_val9 >= 10) || (r_val7 < 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val10 >= 1)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)) || (!((((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9]) || (!(((((((r_val15 >= 10) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (r_val17 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)))))))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val14 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val13 < 1)) || (r_val16 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val17 < 10)) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!((((((((r_val9 >= 10) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val15 < 10)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!((((((((((r_val15 >= 10) || (r_val9 >= 10)) || (r_val7 < 1)) || (r_val11 >= 10)) || (r_val16 >= 1)) || (r_val13 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || (r_val14 >= 10)) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10)))) || (!(((((r_val9 >= 10) || (r_val11 < 10)) || (r_val7 < 1)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))))) || (!(((((((r_val9 >= 10) || (r_val13 >= 1)) || (r_val7 < 1)) || (r_val11 >= 10)) || (((float*)r_a)[r_val8] <= ((float*)r_a)[r_val9])) || ((*((unsigned long*)(&r_j))) <= (*((unsigned long*)(&r_i))))) || (r_val8 >= 10))))))))) {
   }
   int _j = 1;
   while (_j < 10) {

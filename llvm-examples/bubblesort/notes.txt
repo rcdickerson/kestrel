@@ -1,6 +1,44 @@
-Status: Not verified (SeaHorn says sat)
+== SeaHorn ==
+Status: Not verified (SeaHorn timed out after 60 s)
 Manual spec edits: none
 
     void* r_a;
 
 r_a is a void* with no memory set up.
+
+== Frama-C WP ==
+Status: Not verified (Frama-C WP timed out after 60 s)
+Manual spec edits: none
+
+== Raw logs ==
+--- SeaHorn ---
+Seahorn timed out.
+
+Per-Task Times (ms)
+-------------------
+print-info: 33
+align-count-loops: 1198
+aligned-crel: 176
+aligned-output: 54
+write-product: 21
+seahorn: 60040
+print-info: 0
+
+KestRel completed in 61525ms
+Verified: false
+
+--- Frama-C WP ---
+Frama-C timed out.
+
+Per-Task Times (ms)
+-------------------
+print-info: 30
+align-count-loops: 1375
+aligned-crel: 153
+aligned-output: 34
+write-product: 6
+frama_c: 60732
+print-info: 0
+
+KestRel completed in 62333ms
+Verified: false

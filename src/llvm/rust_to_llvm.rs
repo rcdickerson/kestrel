@@ -15,6 +15,8 @@ pub fn compile_rust_to_llvm(input_file: &String, out_dir: &Path) -> String {
       .arg("-C")
       .arg("panic=abort")
       .arg("-C")
+      .arg("passes=unify-loop-exits")
+      .arg("-C")
       .arg("opt-level=0")
       .arg("-Awarnings")
       .arg("--emit=llvm-ir")

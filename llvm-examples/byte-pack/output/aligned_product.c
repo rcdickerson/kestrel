@@ -1,5 +1,11 @@
-#include "seahorn/seahorn.h"
-extern int arb_int();
+/*@ assigns \nothing; */
+int arb_int();
+/*@ assigns \nothing;
+    ensures cond != 0; */
+void assume(int cond);
+/*@ requires cond != 0;
+    assigns \nothing; */
+void sassert(int cond);
 void right(int n);
 
 void main() {

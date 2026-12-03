@@ -42,9 +42,9 @@ start:
 bb1:                                              ; preds = %bb12, %start
   %_5 = load i64, ptr %i, align 8, !dbg !45
   %_4 = icmp ult i64 %_5, 10, !dbg !45
-  br i1 %_4, label %bb2, label %bb13, !dbg !45
+  br i1 %_4, label %bb2, label %loop.exit.guard, !dbg !45
 
-bb13:                                             ; preds = %bb1
+bb13:                                             ; preds = %loop.exit.guard
   ret void, !dbg !46
 
 bb2:                                              ; preds = %bb1
@@ -54,26 +54,26 @@ bb2:                                              ; preds = %bb1
 bb3:                                              ; preds = %bb10, %bb2
   %_8 = load i64, ptr %j, align 8, !dbg !50
   %_7 = icmp ult i64 %_8, 10, !dbg !50
-  br i1 %_7, label %bb4, label %bb11, !dbg !50
+  br i1 %_7, label %bb4, label %loop.exit.guard11, !dbg !50
 
-bb11:                                             ; preds = %bb3
+bb11:                                             ; preds = %loop.exit.guard11
   %_24 = load i64, ptr %i, align 8, !dbg !51
   %_25.0 = add i64 %_24, 1, !dbg !51
   %_25.1 = icmp ult i64 %_25.0, %_24, !dbg !51
-  br i1 %_25.1, label %panic, label %bb12, !dbg !51
+  br i1 %_25.1, label %loop.exit.guard, label %bb12, !dbg !51
 
 bb4:                                              ; preds = %bb3
   %_14 = load i64, ptr %i, align 8, !dbg !52
   %0 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %_14, i64 10), !dbg !52
   %_15.0 = extractvalue { i64, i1 } %0, 0, !dbg !52
   %_15.1 = extractvalue { i64, i1 } %0, 1, !dbg !52
-  br i1 %_15.1, label %panic1, label %bb5, !dbg !52
+  br i1 %_15.1, label %loop.exit.guard11, label %bb5, !dbg !52
 
 bb12:                                             ; preds = %bb11
   store i64 %_25.0, ptr %i, align 8, !dbg !53
   br label %bb1, !dbg !44
 
-panic:                                            ; preds = %bb11
+panic:                                            ; preds = %loop.exit.guard6
 ; call core::panicking::panic_const::panic_const_add_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(ptr align 8 @alloc_dad866affc51c6a11cc22d96a0bd7a9d) #4, !dbg !51
   unreachable, !dbg !51
@@ -82,9 +82,9 @@ bb5:                                              ; preds = %bb4
   %_16 = load i64, ptr %j, align 8, !dbg !54
   %_17.0 = add i64 %_15.0, %_16, !dbg !55
   %_17.1 = icmp ult i64 %_17.0, %_15.0, !dbg !55
-  br i1 %_17.1, label %panic2, label %bb6, !dbg !55
+  br i1 %_17.1, label %loop.exit.guard11, label %bb6, !dbg !55
 
-panic1:                                           ; preds = %bb4
+panic1:                                           ; preds = %loop.exit.guard7
 ; call core::panicking::panic_const::panic_const_mul_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_mul_overflow(ptr align 8 @alloc_b9657f3f085e25834298a1b8ce58ca04) #4, !dbg !52
   unreachable, !dbg !52
@@ -95,9 +95,9 @@ bb6:                                              ; preds = %bb5
   %_10 = call i32 @_RNvCs7Hul5VkTjfJ_5right1f(i32 %_11) #5, !dbg !56
   %_18 = load i64, ptr %i, align 8, !dbg !57
   %_19 = icmp ult i64 %_18, 10, !dbg !58
-  br i1 %_19, label %bb8, label %panic3, !dbg !58
+  br i1 %_19, label %bb8, label %loop.exit.guard11, !dbg !58
 
-panic2:                                           ; preds = %bb5
+panic2:                                           ; preds = %loop.exit.guard8
 ; call core::panicking::panic_const::panic_const_add_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(ptr align 8 @alloc_d856e642920ae99522851566029b1170) #4, !dbg !55
   unreachable, !dbg !55
@@ -105,11 +105,11 @@ panic2:                                           ; preds = %bb5
 bb8:                                              ; preds = %bb6
   %_20 = load i64, ptr %j, align 8, !dbg !59
   %_21 = icmp ult i64 %_20, 10, !dbg !58
-  br i1 %_21, label %bb9, label %panic4, !dbg !58
+  br i1 %_21, label %bb9, label %loop.exit.guard11, !dbg !58
 
-panic3:                                           ; preds = %bb6
+panic3:                                           ; preds = %loop.exit.guard9
 ; call core::panicking::panic_bounds_check
-  call void @_RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(i64 %_18, i64 10, ptr align 8 @alloc_a549888368d39939078ca63aa1dda3a4) #4, !dbg !58
+  call void @_RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(i64 %_18.moved, i64 10, ptr align 8 @alloc_a549888368d39939078ca63aa1dda3a4) #4, !dbg !58
   unreachable, !dbg !58
 
 bb9:                                              ; preds = %bb8
@@ -119,21 +119,59 @@ bb9:                                              ; preds = %bb8
   %_22 = load i64, ptr %j, align 8, !dbg !60
   %_23.0 = add i64 %_22, 1, !dbg !60
   %_23.1 = icmp ult i64 %_23.0, %_22, !dbg !60
-  br i1 %_23.1, label %panic5, label %bb10, !dbg !60
+  br i1 %_23.1, label %loop.exit.guard11, label %bb10, !dbg !60
 
-panic4:                                           ; preds = %bb8
+panic4:                                           ; preds = %loop.exit.guard10
 ; call core::panicking::panic_bounds_check
-  call void @_RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(i64 %_20, i64 10, ptr align 8 @alloc_a549888368d39939078ca63aa1dda3a4) #4, !dbg !58
+  call void @_RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(i64 %_20.moved, i64 10, ptr align 8 @alloc_a549888368d39939078ca63aa1dda3a4) #4, !dbg !58
   unreachable, !dbg !58
 
 bb10:                                             ; preds = %bb9
   store i64 %_23.0, ptr %j, align 8, !dbg !61
   br label %bb3, !dbg !49
 
-panic5:                                           ; preds = %bb9
+panic5:                                           ; preds = %loop.exit.guard10
 ; call core::panicking::panic_const::panic_const_add_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(ptr align 8 @alloc_fdb4c44327b85399d26ef100d2b9a33e) #4, !dbg !60
   unreachable, !dbg !60
+
+loop.exit.guard:                                  ; preds = %loop.exit.guard11, %bb11, %bb1
+  %_20.moved = phi i64 [ poison, %bb1 ], [ poison, %bb11 ], [ %_20.moved.moved, %loop.exit.guard11 ]
+  %_18.moved = phi i64 [ poison, %bb1 ], [ poison, %bb11 ], [ %_18.moved.moved, %loop.exit.guard11 ]
+  %Guard.bb13 = phi i1 [ true, %bb1 ], [ false, %bb11 ], [ %Guard.bb13.moved, %loop.exit.guard11 ]
+  %Guard.panic = phi i1 [ false, %bb1 ], [ true, %bb11 ], [ %Guard.panic.moved, %loop.exit.guard11 ]
+  %Guard.panic1 = phi i1 [ false, %bb1 ], [ false, %bb11 ], [ %Guard.panic1.moved, %loop.exit.guard11 ]
+  %Guard.panic2 = phi i1 [ false, %bb1 ], [ false, %bb11 ], [ %Guard.panic2.moved, %loop.exit.guard11 ]
+  %Guard.panic3 = phi i1 [ false, %bb1 ], [ false, %bb11 ], [ %Guard.panic3.moved, %loop.exit.guard11 ]
+  %Guard.panic4 = phi i1 [ false, %bb1 ], [ false, %bb11 ], [ %Guard.panic4.moved, %loop.exit.guard11 ]
+  br i1 %Guard.bb13, label %bb13, label %loop.exit.guard6
+
+loop.exit.guard6:                                 ; preds = %loop.exit.guard
+  br i1 %Guard.panic, label %panic, label %loop.exit.guard7
+
+loop.exit.guard7:                                 ; preds = %loop.exit.guard6
+  br i1 %Guard.panic1, label %panic1, label %loop.exit.guard8
+
+loop.exit.guard8:                                 ; preds = %loop.exit.guard7
+  br i1 %Guard.panic2, label %panic2, label %loop.exit.guard9
+
+loop.exit.guard9:                                 ; preds = %loop.exit.guard8
+  br i1 %Guard.panic3, label %panic3, label %loop.exit.guard10
+
+loop.exit.guard10:                                ; preds = %loop.exit.guard9
+  br i1 %Guard.panic4, label %panic4, label %panic5
+
+loop.exit.guard11:                                ; preds = %bb9, %bb8, %bb6, %bb5, %bb4, %bb3
+  %Guard.panic4.moved = phi i1 [ poison, %bb3 ], [ false, %bb4 ], [ false, %bb5 ], [ false, %bb6 ], [ true, %bb8 ], [ false, %bb9 ]
+  %Guard.panic3.moved = phi i1 [ poison, %bb3 ], [ false, %bb4 ], [ false, %bb5 ], [ true, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  %Guard.panic2.moved = phi i1 [ poison, %bb3 ], [ false, %bb4 ], [ true, %bb5 ], [ false, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  %Guard.panic1.moved = phi i1 [ poison, %bb3 ], [ true, %bb4 ], [ false, %bb5 ], [ false, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  %Guard.panic.moved = phi i1 [ poison, %bb3 ], [ false, %bb4 ], [ false, %bb5 ], [ false, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  %Guard.bb13.moved = phi i1 [ poison, %bb3 ], [ false, %bb4 ], [ false, %bb5 ], [ false, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  %_18.moved.moved = phi i64 [ poison, %bb3 ], [ poison, %bb4 ], [ poison, %bb5 ], [ %_18, %bb6 ], [ %_18, %bb8 ], [ %_18, %bb9 ]
+  %_20.moved.moved = phi i64 [ poison, %bb3 ], [ poison, %bb4 ], [ poison, %bb5 ], [ poison, %bb6 ], [ %_20, %bb8 ], [ %_20, %bb9 ]
+  %Guard.bb11 = phi i1 [ true, %bb3 ], [ false, %bb4 ], [ false, %bb5 ], [ false, %bb6 ], [ false, %bb8 ], [ false, %bb9 ]
+  br i1 %Guard.bb11, label %bb11, label %loop.exit.guard
 }
 
 ; core::panicking::panic_const::panic_const_add_overflow

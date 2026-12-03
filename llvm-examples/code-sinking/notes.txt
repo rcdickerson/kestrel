@@ -1,6 +1,106 @@
+== SeaHorn ==
 Status: Not verified (SeaHorn says sat)
 Manual spec edits: none
 
     void* r_a;
 
 r_a is a void* with no memory set up.
+
+== Frama-C WP ==
+Status: Not verified (Frama-C WP proved 2 / 12 goals)
+Manual spec edits: none
+
+== Raw logs ==
+--- SeaHorn ---
+seahorn.c:13:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+void main() {
+^
+seahorn.c:13:1: note: change return type to 'int'
+void main() {
+^~~~
+int
+1 warning generated.
+Warning: found 2 possible reads of undefined values
+Warning: `undef` in assumption:   tail call void @verifier.assume(i1 undef) #8 in BB: entry
+
+Warning: `undef` in assumption:   tail call void @verifier.assume(i1 undef) #8 in BB: entry
+
+/usr/bin/clang-14 -c -emit-llvm -D__SEAHORN__ -fdeclspec -O1 -Xclang -disable-llvm-optzns -fgnu89-inline -m64 -I/seahorn/build/run/include -o /tmp/sea-6ci1esc_/seahorn.bc seahorn.c
+/seahorn/build/run/bin/seapp -o /tmp/sea-6ci1esc_/seahorn.pp.bc --simplifycfg-sink-common=false --strip-extern=false --promote-assumptions=false --kill-vaarg=true --ignore-def-verifier-fn=false --horn-keep-arith-overflow=false --promote-nondet-undef=true --horn-replace-loops-with-nd-funcs=false /tmp/sea-6ci1esc_/seahorn.bc
+/seahorn/build/run/bin/seapp --simplifycfg-sink-common=false -o /tmp/sea-6ci1esc_/seahorn.pp.ms.bc --horn-mixed-sem --ms-reduce-main /tmp/sea-6ci1esc_/seahorn.pp.bc
+/seahorn/build/run/bin/seaopt -f --simplifycfg-sink-common=false -o /tmp/sea-6ci1esc_/seahorn.pp.ms.o.bc -O3 --seaopt-enable-indvar=false --seaopt-enable-loop-idiom=false --unroll-threshold=150 --unroll-allow-partial=false --unroll-partial-threshold=0 --vectorize-slp=false /tmp/sea-6ci1esc_/seahorn.pp.ms.bc
+/seahorn/build/run/bin/seahorn --keep-shadows=true --sea-dsa=ci --horn-solve -horn-inter-proc -horn-sem-lvl=mem --horn-step=large /tmp/sea-6ci1esc_/seahorn.pp.ms.o.bc --horn-strictly-la=false
+sat
+
+
+Per-Task Times (ms)
+-------------------
+print-info: 3
+align-count-loops: 1496
+aligned-crel: 19
+aligned-output: 7
+write-product: 16
+seahorn: 5016
+print-info: 0
+
+KestRel completed in 6559ms
+Verified: false
+
+--- Frama-C WP ---
+[kernel] Parsing frama_c.c (with preprocessing)
+[kernel:typing:no-proto] frama_c.c:2: Warning: 
+  Function arb_int is declared without prototype.
+  Its formals will be inferred from actual arguments at first call.
+  Declare it as arb_int(void) if the function does not take any parameters.
+[kernel] frama_c.c:12: Warning: 
+  Too many initializers for character array alloc_bf44ca51fc47be80b8773cb414d76a9d
+[wp] Running WP plugin...
+[kernel:annot:missing-spec] frama_c.c:5: Warning: 
+  Neither code nor explicit exits and terminates for function assume,
+  generating default clauses. See -generated-spec-* options for more info.
+[kernel:annot:missing-spec] frama_c.c:8: Warning: 
+  Neither code nor explicit exits and terminates for function sassert,
+  generating default clauses. See -generated-spec-* options for more info.
+[wp] Warning: Missing RTE guards
+[wp] frama_c.c:273: Warning: 
+  Missing assigns clause (assigns 'everything' instead)
+[wp] frama_c.c:162: Warning: 
+  Missing assigns clause (assigns 'everything' instead)
+[wp] frama_c.c:152: Warning: 
+  Missing assigns clause (assigns 'everything' instead)
+[wp] frama_c.c:55: Warning: 
+  Missing assigns clause (assigns 'everything' instead)
+[wp] frama_c.c:23: Warning: 
+  Missing assigns clause (assigns 'everything' instead)
+[wp] 12 goals scheduled
+[wp] [Timeout] bytes_main_call_sassert_5_requires (Qed 8.7s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_call_sassert_4_requires (Qed 2.3s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_call_sassert_3_requires (Qed 2.1s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_call_sassert_2_requires (Qed 2.1s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_call_sassert_requires (Qed 2.2s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_terminates_part6 (Qed 8.4s) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_terminates_part5 (Qed 196ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_terminates_part4 (Qed 86ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_terminates_part3 (Qed 57ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_terminates_part2 (Qed 17ms) (Alt-Ergo) (Cached)
+[wp] [Cache] updated:10
+[wp] Proved goals:    2 / 12
+  Qed:             2 (17ms-2.2s-8.7s)
+  Timeout:        10
+[wp:pedantic-assigns] frama_c.c:19: Warning: 
+  No 'assigns' specification for function 'main'.
+  Callers assumptions might be imprecise.
+
+
+Per-Task Times (ms)
+-------------------
+print-info: 4
+align-count-loops: 1511
+aligned-crel: 24
+aligned-output: 7
+write-product: 7
+frama_c: 31851
+print-info: 0
+
+KestRel completed in 33405ms
+Verified: false

@@ -1,5 +1,21 @@
+== SeaHorn ==
 Status: Not verified (panics in the parser)
 Manual spec edits: none
 
     thread 'main' panicked at src/crel/parser.rs:411:70:
     called `Result::unwrap()` on an `Err` value: ParseIntError { kind: PosOverflow }
+
+== Frama-C WP ==
+Status: Not verified (panics in the parser)
+Manual spec edits: none
+
+== Raw logs ==
+--- SeaHorn ---
+thread 'main' (1778) panicked at src/crel/parser.rs:411:70:
+called `Result::unwrap()` on an `Err` value: ParseIntError { kind: PosOverflow }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+--- Frama-C WP ---
+thread 'main' (807) panicked at src/crel/parser.rs:411:70:
+called `Result::unwrap()` on an `Err` value: ParseIntError { kind: PosOverflow }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

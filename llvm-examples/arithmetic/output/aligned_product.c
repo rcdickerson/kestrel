@@ -1,5 +1,11 @@
-#include "seahorn/seahorn.h"
-extern int arb_int();
+/*@ assigns \nothing; */
+int arb_int();
+/*@ assigns \nothing;
+    ensures cond != 0; */
+void assume(int cond);
+/*@ requires cond != 0;
+    assigns \nothing; */
+void sassert(int cond);
 void right(int a, int b, int c);
 struct literal_struct_0 { int field0; char field1; } ;
 struct literal_struct_0 llvm_sadd_with_overflow_i32(int arg0, int arg1);
@@ -42,10 +48,10 @@ void main() {
     (*((unsigned int*)(&r_prod))) = r_call7.field0;
   }
   if ((!r_call5.field1) && r_call7.field1) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_mul_overflow(&alloc_d514bf3b79539a2c02294e96e23f2c88);
+    sassert(0);
   }
   if (r_call5.field1) {
-    _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_ddd654ef6743487b57c8fe6f246f34b4);
+    sassert(0);
   }
   sassert(l_prod == (*((unsigned int*)(&r_prod))));
 }

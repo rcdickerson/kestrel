@@ -24,9 +24,9 @@ start:
 bb1:                                              ; preds = %bb4, %start
   %_5 = load i32, ptr %i, align 4, !dbg !26
   %_4 = icmp sle i32 %_5, %N, !dbg !26
-  br i1 %_4, label %bb2, label %bb5, !dbg !26
+  br i1 %_4, label %bb2, label %loop.exit.guard, !dbg !26
 
-bb5:                                              ; preds = %bb1
+bb5:                                              ; preds = %loop.exit.guard
   ret void, !dbg !27
 
 bb2:                                              ; preds = %bb1
@@ -35,7 +35,7 @@ bb2:                                              ; preds = %bb1
   %0 = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %_6, i32 %_7), !dbg !28
   %_8.0 = extractvalue { i32, i1 } %0, 0, !dbg !28
   %_8.1 = extractvalue { i32, i1 } %0, 1, !dbg !28
-  br i1 %_8.1, label %panic, label %bb3, !dbg !28
+  br i1 %_8.1, label %loop.exit.guard, label %bb3, !dbg !28
 
 bb3:                                              ; preds = %bb2
   store i32 %_8.0, ptr %x, align 4, !dbg !30
@@ -43,9 +43,9 @@ bb3:                                              ; preds = %bb2
   %1 = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %_9, i32 1), !dbg !31
   %_10.0 = extractvalue { i32, i1 } %1, 0, !dbg !31
   %_10.1 = extractvalue { i32, i1 } %1, 1, !dbg !31
-  br i1 %_10.1, label %panic1, label %bb4, !dbg !31
+  br i1 %_10.1, label %loop.exit.guard, label %bb4, !dbg !31
 
-panic:                                            ; preds = %bb2
+panic:                                            ; preds = %loop.exit.guard2
 ; call core::panicking::panic_const::panic_const_add_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(ptr align 8 @alloc_008eee418d4229b5969b3d61ddac92ee) #3, !dbg !28
   unreachable, !dbg !28
@@ -54,10 +54,18 @@ bb4:                                              ; preds = %bb3
   store i32 %_10.0, ptr %i, align 4, !dbg !32
   br label %bb1, !dbg !25
 
-panic1:                                           ; preds = %bb3
+panic1:                                           ; preds = %loop.exit.guard2
 ; call core::panicking::panic_const::panic_const_add_overflow
   call void @_RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(ptr align 8 @alloc_f5fb85dd27a38af5b5bac898394b9cbc) #3, !dbg !31
   unreachable, !dbg !31
+
+loop.exit.guard:                                  ; preds = %bb3, %bb2, %bb1
+  %Guard.bb5 = phi i1 [ true, %bb1 ], [ false, %bb2 ], [ false, %bb3 ]
+  %Guard.panic = phi i1 [ false, %bb1 ], [ true, %bb2 ], [ false, %bb3 ]
+  br i1 %Guard.bb5, label %bb5, label %loop.exit.guard2
+
+loop.exit.guard2:                                 ; preds = %loop.exit.guard
+  br i1 %Guard.panic, label %panic, label %panic1
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)

@@ -1,5 +1,21 @@
+== SeaHorn ==
 Status: Not verified (panics in the parser)
 Manual spec edits: none
 
     thread 'main' panicked at src/crel/parser.rs:256:12:
     Unsupported abstract declarator in type name: Array(Node { node: ArrayDeclarator { qualifiers: [], size: Varia...
+
+== Frama-C WP ==
+Status: Not verified (panics in the parser)
+Manual spec edits: none
+
+== Raw logs ==
+--- SeaHorn ---
+thread 'main' (2033) panicked at src/crel/parser.rs:256:12:
+Unsupported abstract declarator in type name: Array(Node { node: ArrayDeclarator { qualifiers: [], size: VariableExpression(Node { node: Constant(Node { node: Integer(Integer { base: Decimal, number: "10", suffix: IntegerSuffix { size: Int, unsigned: false, imaginary: false } }), span: 6797…6799 }), span: 6797…6799 }) }, span: 6797…6800 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+--- Frama-C WP ---
+thread 'main' (1098) panicked at src/crel/parser.rs:256:12:
+Unsupported abstract declarator in type name: Array(Node { node: ArrayDeclarator { qualifiers: [], size: VariableExpression(Node { node: Constant(Node { node: Integer(Integer { base: Decimal, number: "10", suffix: IntegerSuffix { size: Int, unsigned: false, imaginary: false } }), span: 6797…6799 }), span: 6797…6799 }) }, span: 6797…6800 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

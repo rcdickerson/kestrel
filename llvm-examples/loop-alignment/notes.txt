@@ -1,5 +1,7 @@
+== SeaHorn ==
 Status: Verified, but vacuous (end of the product is unreachable)
 Manual spec edits still needed:
+
   pre: for _i in (0..20) { left.a[_i] == ((unsigned int*)right.a)[_i] && left.b[0] == ((unsigned int*)right.b)[0] };
   post: for _j in (1..20) { left.d[_j] == (int)((unsigned int*)&right.d)[_j] };
   (original pre/post compared left.a[_i] == right.a[_i] and left.d[_j] == right.d[_j])
@@ -9,15 +11,59 @@ Manual spec edits still needed:
 
 r_a and r_b are void* with no memory set up.
 
+== Frama-C WP ==
+Status: Not verified (Frama-C WP timed out after 60 s)
+Manual spec edits still needed: same as SeaHorn
+
+== Raw logs ==
+--- SeaHorn ---
+seahorn.c:16:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+void main() {
+^
+seahorn.c:16:1: note: change return type to 'int'
+void main() {
+^~~~
+int
+seahorn.c:23:25: warning: cast to 'unsigned int *' from smaller integer type 'unsigned int' [-Wint-to-pointer-cast]
+    assume((l_a[_i] == ((unsigned int*)(*((unsigned int*)r_a)))[_i]) && (l_b[0] == ((unsigned int*)(*((unsigned int*)r_b)))[0]));
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+seahorn.c:23:85: warning: cast to 'unsigned int *' from smaller integer type 'unsigned int' [-Wint-to-pointer-cast]
+    assume((l_a[_i] == ((unsigned int*)(*((unsigned int*)r_a)))[_i]) && (l_b[0] == ((unsigned int*)(*((unsigned int*)r_b)))[0]));
+                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+/usr/bin/clang-14 -c -emit-llvm -D__SEAHORN__ -fdeclspec -O1 -Xclang -disable-llvm-optzns -fgnu89-inline -m64 -I/seahorn/build/run/include -o /tmp/sea-n9blqphv/seahorn.bc seahorn.c
+/seahorn/build/run/bin/seapp -o /tmp/sea-n9blqphv/seahorn.pp.bc --simplifycfg-sink-common=false --strip-extern=false --promote-assumptions=false --kill-vaarg=true --ignore-def-verifier-fn=false --horn-keep-arith-overflow=false --promote-nondet-undef=true --horn-replace-loops-with-nd-funcs=false /tmp/sea-n9blqphv/seahorn.bc
+/seahorn/build/run/bin/seapp --simplifycfg-sink-common=false -o /tmp/sea-n9blqphv/seahorn.pp.ms.bc --horn-mixed-sem --ms-reduce-main /tmp/sea-n9blqphv/seahorn.pp.bc
+/seahorn/build/run/bin/seaopt -f --simplifycfg-sink-common=false -o /tmp/sea-n9blqphv/seahorn.pp.ms.o.bc -O3 --seaopt-enable-indvar=false --seaopt-enable-loop-idiom=false --unroll-threshold=150 --unroll-allow-partial=false --unroll-partial-threshold=0 --vectorize-slp=false /tmp/sea-n9blqphv/seahorn.pp.ms.bc
+/seahorn/build/run/bin/seahorn --keep-shadows=true --sea-dsa=ci --horn-solve -horn-inter-proc -horn-sem-lvl=mem --horn-step=large /tmp/sea-n9blqphv/seahorn.pp.ms.o.bc --horn-strictly-la=false
+unsat
+
+
 Per-Task Times (ms)
 -------------------
-print-info: 0
-align-count-loops: 853
-aligned-crel: 5
-aligned-output: 1
-write-product: 7
-seahorn: 245
+print-info: 2
+align-count-loops: 1415
+aligned-crel: 16
+aligned-output: 6
+write-product: 17
+seahorn: 335
 print-info: 0
 
-KestRel completed in 1114ms
+KestRel completed in 1792ms
 Verified: true
+
+--- Frama-C WP ---
+Frama-C timed out.
+
+Per-Task Times (ms)
+-------------------
+print-info: 3
+align-count-loops: 1427
+aligned-crel: 25
+aligned-output: 8
+write-product: 10
+frama_c: 60115
+print-info: 0
+
+KestRel completed in 61590ms
+Verified: false

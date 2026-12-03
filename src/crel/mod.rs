@@ -14,6 +14,7 @@ pub mod loop_counter;
 pub mod map_vars;
 pub mod mapper;
 pub mod parser;
+pub mod remove_breaks;
 pub mod to_c;
 pub mod to_dafny;
 pub mod to_eggroll;

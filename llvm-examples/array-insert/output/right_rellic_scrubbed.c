@@ -22,46 +22,88 @@ void right(void *a, unsigned int val) {
     unsigned long val8;
     unsigned long val9;
     unsigned long val10;
+    unsigned long phi11;
+    unsigned char phi12;
+    unsigned char phi13;
+    unsigned char phi14;
     *(void **)(&a_var3) = a;
     *(unsigned int *)(&val_var2) = val;
     *(unsigned long *)(&a_size) = 10UL;
     *(unsigned long *)(&j) = 0UL;
-    if (*(unsigned long *)(&j) < 10UL) {
-        val6 = *(unsigned long *)(&j);
+    while (1U)
+        {
+            phi13 = 0U;
+            phi12 = 1U;
+            phi11 = 0UL;
+            if (*(unsigned long *)(&j) >= 10UL) {
+                break;
+            } else {
+                val6 = *(unsigned long *)(&j);
+                phi13 = 1U;
+                phi12 = 0U;
+                phi11 = val6;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 >= 11UL) {
+                break;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 < 11UL) {
+                phi13 = 0U;
+                phi12 = 1U;
+                phi11 = val6;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && (int)(((unsigned int *)a)[val6]) >= (int)val) {
+                break;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && (int)(((unsigned int *)a)[val6]) < (int)val) {
+                val7 = *(unsigned long *)(&j);
+                val8 = val7 + 1UL;
+                phi13 = 0U;
+                phi12 = 0U;
+                phi11 = val6;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && val8 < val7 && (int)(((unsigned int *)a)[val6]) < (int)val) {
+                break;
+            }
+            if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && val8 >= val7 && (int)(((unsigned int *)a)[val6]) < (int)val) {
+                *(unsigned long *)(&j) = val8;
+            }
+        }
+    if (!phi13 && !phi12 && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL)) {
+        _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_c6a7a81a76189b99aa0755c4e24a8496);
     }
-    if (*(unsigned long *)(&j) < 10UL && val6 >= 11UL) {
-        _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(val6, 11UL, &alloc_1b6aad345a552ecadc4ef2f80a0f897d);
+    if (phi13 && !phi12 && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL)) {
+        _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(phi11, 11UL, &alloc_1b6aad345a552ecadc4ef2f80a0f897d);
     }
-    if (*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) {
+    if (phi12 && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL)) {
         *(unsigned long *)(&len) = 11UL;
         val5 = *(unsigned long *)(&j);
     }
-    if (val5 >= 11UL && (*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL))) {
+    if (phi12 && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL) && val5 >= 11UL) {
         _RNvNtCscI6d9CVNmLh_4core9panicking18panic_bounds_check(val5, 11UL, &alloc_a74a36876f5d89ac1dedf5b0e55c3dda);
     }
-    if ((*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) && val5 < 11UL) {
+    if (phi12 && val5 < 11UL && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL)) {
         ((unsigned int *)a)[val5] = val;
+        while (1U)
+            {
+                phi14 = 1U;
+                if (*(unsigned long *)(&j) >= 11UL) {
+                    break;
+                } else {
+                    val9 = *(unsigned long *)(&j);
+                    val10 = val9 + 1UL;
+                    phi14 = 0U;
+                }
+                if (val10 < val9 && *(unsigned long *)(&j) < 11UL) {
+                    break;
+                }
+                if (val10 >= val9 && *(unsigned long *)(&j) < 11UL) {
+                    *(unsigned long *)(&j) = val10;
+                }
+            }
     }
-    if ((*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) && val5 < 11UL && *(unsigned long *)(&j) >= 11UL) {
-    }
-    if ((*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) && val5 < 11UL && *(unsigned long *)(&j) < 11UL) {
-        val9 = *(unsigned long *)(&j);
-        val10 = val9 + 1UL;
-    }
-    if ((*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) && val5 < 11UL && val10 >= val9 && *(unsigned long *)(&j) < 11UL) {
-        *(unsigned long *)(&j) = val10;
-    }
-    if (val10 < val9 && (*(unsigned long *)(&j) >= 10UL || !(val6 >= 11UL || (int)(((unsigned int *)a)[val6]) < (int)val || *(unsigned long *)(&j) >= 10UL)) && val5 < 11UL && *(unsigned long *)(&j) < 11UL) {
+    if (phi12 && (*(unsigned long *)(&j) >= 11UL || val10 < val9) && val5 < 11UL && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL) && !phi14) {
         _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_6a05b4f1dc13a4b1e8be83728286bf0f);
     }
-    if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && (int)(((unsigned int *)a)[val6]) < (int)val) {
-        val7 = *(unsigned long *)(&j);
-        val8 = val7 + 1UL;
-    }
-    if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && (int)(((unsigned int *)a)[val6]) < (int)val && val8 >= val7) {
-        *(unsigned long *)(&j) = val8;
-    }
-    if (*(unsigned long *)(&j) < 10UL && val6 < 11UL && val8 < val7 && (int)(((unsigned int *)a)[val6]) < (int)val) {
-        _RNvNtNtCscI6d9CVNmLh_4core9panicking11panic_const24panic_const_add_overflow(&alloc_c6a7a81a76189b99aa0755c4e24a8496);
+    if (phi12 && (*(unsigned long *)(&j) >= 11UL || val10 < val9) && val5 < 11UL && (val8 < val7 || val6 >= 11UL || (int)(((unsigned int *)a)[val6]) >= (int)val || *(unsigned long *)(&j) >= 10UL) && phi14) {
     }
 }

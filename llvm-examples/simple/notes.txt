@@ -1,6 +1,90 @@
+== SeaHorn ==
 Status: Not verified (SeaHorn says sat)
 Manual spec edits still needed: none
 
     r_call2 = llvm_sadd_with_overflow_i32(r_x, 1);
 
 No body for llvm_sadd_with_overflow_i32.
+
+== Frama-C WP ==
+Status: Not verified (Frama-C WP proved 2 / 4 goals)
+Manual spec edits still needed: none
+
+== Raw logs ==
+--- SeaHorn ---
+seahorn.c:11:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+void main() {
+^
+seahorn.c:11:1: note: change return type to 'int'
+void main() {
+^~~~
+int
+1 warning generated.
+/usr/bin/clang-14 -c -emit-llvm -D__SEAHORN__ -fdeclspec -O1 -Xclang -disable-llvm-optzns -fgnu89-inline -m64 -I/seahorn/build/run/include -o /tmp/sea-2stic_ee/seahorn.bc seahorn.c
+/seahorn/build/run/bin/seapp -o /tmp/sea-2stic_ee/seahorn.pp.bc --simplifycfg-sink-common=false --strip-extern=false --promote-assumptions=false --kill-vaarg=true --ignore-def-verifier-fn=false --horn-keep-arith-overflow=false --promote-nondet-undef=true --horn-replace-loops-with-nd-funcs=false /tmp/sea-2stic_ee/seahorn.bc
+/seahorn/build/run/bin/seapp --simplifycfg-sink-common=false -o /tmp/sea-2stic_ee/seahorn.pp.ms.bc --horn-mixed-sem --ms-reduce-main /tmp/sea-2stic_ee/seahorn.pp.bc
+/seahorn/build/run/bin/seaopt -f --simplifycfg-sink-common=false -o /tmp/sea-2stic_ee/seahorn.pp.ms.o.bc -O3 --seaopt-enable-indvar=false --seaopt-enable-loop-idiom=false --unroll-threshold=150 --unroll-allow-partial=false --unroll-partial-threshold=0 --vectorize-slp=false /tmp/sea-2stic_ee/seahorn.pp.ms.bc
+/seahorn/build/run/bin/seahorn --keep-shadows=true --sea-dsa=ci --horn-solve -horn-inter-proc -horn-sem-lvl=mem --horn-step=large /tmp/sea-2stic_ee/seahorn.pp.ms.o.bc --horn-strictly-la=false
+sat
+
+
+Per-Task Times (ms)
+-------------------
+print-info: 0
+align-count-loops: 18
+aligned-crel: 2
+aligned-output: 0
+write-product: 14
+seahorn: 287
+print-info: 0
+
+KestRel completed in 323ms
+Verified: false
+
+--- Frama-C WP ---
+[kernel] Parsing frama_c.c (with preprocessing)
+[kernel:typing:no-proto] frama_c.c:2: Warning: 
+  Function arb_int is declared without prototype.
+  Its formals will be inferred from actual arguments at first call.
+  Declare it as arb_int(void) if the function does not take any parameters.
+[kernel] frama_c.c:13: Warning: 
+  Too many initializers for character array alloc_443ca199dae137e72c94c49604c0250d
+[wp] Running WP plugin...
+[kernel:annot:missing-spec] frama_c.c:2: Warning: 
+  Neither code nor explicit exits and terminates for function arb_int,
+  generating default clauses. See -generated-spec-* options for more info.
+[kernel:annot:missing-spec] frama_c.c:5: Warning: 
+  Neither code nor explicit exits and terminates for function assume,
+  generating default clauses. See -generated-spec-* options for more info.
+[kernel:annot:missing-spec] frama_c.c:8: Warning: 
+  Neither code nor explicit exits and terminates for function sassert,
+  generating default clauses. See -generated-spec-* options for more info.
+[kernel:annot:missing-spec] frama_c.c:11: Warning: 
+  Neither code nor specification for function llvm_sadd_with_overflow_i32,
+  generating default exits, assigns and terminates.
+  See -generated-spec-* options for more info.
+[wp] Warning: Missing RTE guards
+[wp] 4 goals scheduled
+[wp] [Timeout] bytes_main_call_sassert_2_requires (Qed 8ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] bytes_main_call_sassert_requires (Qed 6ms) (Alt-Ergo) (Cached)
+[wp] [Cache] updated:2
+[wp] Proved goals:    2 / 4
+  Qed:             2 (6ms-3ms-8ms)
+  Timeout:         2
+[wp:pedantic-assigns] frama_c.c:17: Warning: 
+  No 'assigns' specification for function 'main'.
+  Callers assumptions might be imprecise.
+
+
+Per-Task Times (ms)
+-------------------
+print-info: 0
+align-count-loops: 16
+aligned-crel: 1
+aligned-output: 0
+write-product: 4
+frama_c: 3495
+print-info: 0
+
+KestRel completed in 3519ms
+Verified: false
